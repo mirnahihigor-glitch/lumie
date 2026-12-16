@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Портфолио — Люмъе</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#eee;font-family:Arial,Helvetica,sans-serif;overflow:hidden}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #e9e17e;outline-offset:3px}.home{position:fixed;left:7px;top:5px;z-index:20;color:#080808;display:grid;place-items:center;width:24px;height:26px;background:#fff9;text-decoration:none}.home svg{width:20px;height:20px}.gallery{height:100dvh;width:100%;overflow-x:auto;overflow-y:hidden;display:flex;gap:1vw;padding:3px 5px 12px;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.gallery::-webkit-scrollbar{display:none}
+
+/* Увеличена ширина карточки до 950px */
+.card{flex:0 0 950px;scroll-snap-align:start;min-width:0}
+.visual{position:relative;width:100%;aspect-ratio:16/9;background:#121318}.visual img{width:100%;height:100%;object-fit:cover;display:block}.zoom{position:absolute;right:5px;top:0;background:transparent;border:0;color:#e7df79;font-size:29px;line-height:1;padding:0 3px;text-shadow:0 1px 4px #000;z-index:2}
+/* Увеличен шрифт описаний */
+.caption{padding-top:24px;font-size:clamp(14px, 1.1vw, 20px);line-height:1.25;color:#bcbcbc}.caption h2{font-size:inherit;font-weight:400;margin:0 0 14px}.caption strong{color:#eee}.caption p{font-size:clamp(11px, .8vw, 16px);margin:0}
+/* Скорректировано положение стрелок под новую высоту (950px * 0.28125) */
+.arrow{position:fixed;top:calc(950px * 0.28125 - 20px);z-index:10;background:#0009;color:#fff;border:0;width:30px;height:40px;display:grid;place-items:center;font-size:24px}.arrow.prev{left:0}.arrow.next{right:0}.arrow[hidden]{display:none}.missing{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;color:#d6cd76;font-size:14px;padding:35px;background:repeating-linear-gradient(125deg,#202020 0 65px,#292929 65px 130px)}.visual.failed .missing{display:flex}.visual.failed img{visibility:hidden}.visual.failed .zoom{display:none}
+
+/* Хвост для прокрутки */
+.tail{flex:0 0 calc(2 * 950px + 2vw);pointer-events:none}
+dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:24px;border:0;background:#000;color:white;overflow:hidden}dialog::backdrop{background:#000}dialog[open]{display:flex;align-items:center;justify-content:center}dialog img{display:block;max-width:96vw;max-height:94dvh;width:auto;height:auto;object-fit:contain}.close{position:absolute;right:15px;top:7px;z-index:30;background:#0008;border:0;color:#fff;font-size:38px;line-height:1;width:44px;height:44px}.home{z-index:20}
+
+/* Адаптив для планшетов */
+@media(max-width:1000px){
+    .card{flex-basis: calc(100vw - 40px)}
+    .tail{flex-basis: calc(100vw - 40px)}
+    .arrow{top:calc((100vw - 40px) * 0.28125 - 20px)}
+    .caption{font-size:16px;padding-top:20px}
+    .caption p{font-size:13px}
+}
+/* Адаптив для мобильных */
+@media(max-width:600px){
+    .gallery{gap:12px}
+    .card{flex-basis:calc(100vw - 20px)}
+    .tail{display:none}
+    .arrow{top:calc((100vw - 20px) * 0.28125 - 20px)}
+    .caption{padding:20px 8px;font-size:15px}
+    .caption p{font-size:12px}
+    dialog{padding:10px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body>
+<a class="home" href="index.html" aria-label="На главную" title="На главную"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 11 12 2l10 9h-3v11h-5v-7h-4v7H5V11z"/></svg></a>
+<main class="gallery" id="gallery" aria-label="Портфолио студии" tabindex="0">
+<article class="card"><div class="visual"><img src="из3.png" alt="Чёрно-белая композиция с кофейными стаканчиками"><div class="missing">Добавьте изображение со стаканчиками<br>в эту папку под именем «из3.png»</div><button class="zoom" aria-label="Увеличить изображение со стаканчиками">+</button></div><div class="caption"><h2><strong>Гала-концерт Всероссийского проекта «Современная музыкальная карта России» (2025)</strong><br>В Национальном центре «Россия»</h2><p><strong>Задача:</strong> изготовление видеодекораций для музыкальных номеров, переходов и loop<br><strong>Срок изготовления:</strong> 3 недели</p></div></article>
+<article class="card"><div class="visual"><img src="из2.png" alt="Кинематографический портрет героя на красном фоне"><div class="missing">Добавьте файл «из2.png» в папку сайта</div><button class="zoom" aria-label="Увеличить изображение проекта Новогодний Миллиард">+</button></div><div class="caption"><h2><strong>Шоу «Новогодний Миллиард»</strong> от русского лото на телеканале НТВ (2026)</h2><p>Задача: изготовление видеодекораций для музыкальных номеров звёзд эстрады<br>Срок изготовления: 2 недели</p></div></article>
+<article class="card"><div class="visual"><img src="из1.png" alt="Самурай в тёмных доспехах"><div class="missing">Добавьте файл «из1.png» в папку сайта</div><button class="zoom" aria-label="Увеличить изображение самурая">+</button></div><div class="caption"><h2><strong>Премия ARM</strong> в городе Мончегорск (2025)</h2><p>Задача: Создание интро ролика, контент для оглашения номинантов и награждения победителей<br>Срок изготовления: 3,5 недели</p></div></article>
+<div class="tail" aria-hidden="true"></div>
+</main>
+<button class="arrow prev" id="prev" aria-label="Предыдущее изображение" hidden>◀</button><button class="arrow next" id="next" aria-label="Следующее изображение">▶</button>
+<dialog id="viewer" aria-label="Увеличенное изображение"><button class="close" id="close" aria-label="Закрыть увеличенное изображение">×</button><img id="large" alt=""></dialog>
+<script>
+const gallery=document.querySelector('#gallery'),cards=[...document.querySelectorAll('.card')],prev=document.querySelector('#prev'),next=document.querySelector('#next'),viewer=document.querySelector('#viewer'),large=document.querySelector('#large');let active=0;
+function step(){return cards[1].offsetLeft-cards[0].offsetLeft}function update(){active=Math.max(0,Math.min(cards.length-1,Math.round(gallery.scrollLeft/step())));prev.hidden=active===0;next.hidden=active===cards.length-1}function move(direction){active=Math.max(0,Math.min(cards.length-1,active+direction));gallery.scrollTo({left:active*step(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));gallery.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',()=>{gallery.scrollTo({left:active*step(),behavior:'instant'});update()});
+document.addEventListener('keydown',e=>{if(viewer.open)return;if(e.key==='ArrowRight'){e.preventDefault();move(1)}if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}});
+gallery.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&!e.ctrlKey){e.preventDefault();gallery.scrollLeft+=e.deltaY}},{passive:false});
+document.querySelectorAll('.visual img').forEach(img=>{function failure(){img.parentElement.classList.add('failed')}img.addEventListener('error',failure);if(img.complete&&!img.naturalWidth)failure()});
+document.querySelectorAll('.zoom').forEach(button=>button.addEventListener('click',()=>{const img=button.parentElement.querySelector('img');if(!img.naturalWidth)return;large.src=img.src;large.alt=img.alt;viewer.showModal()}));
+document.querySelector('#close').addEventListener('click',()=>viewer.close());viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});update();
+</script></body></html>
